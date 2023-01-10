@@ -1,3 +1,7 @@
+> It's worth mentioning that the original source of this wiki is the developer of stable-diffusion-webui: AUTOMATIC1111. If you need additional assistance or resources, you can always refer to the official documentation on AUTOMATIC1111'a GitHub repository:[https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki)
+
+
+
 **Stable Diffusion web UI** is a browser interface for Stable Diffusion based on Gradio library.
 
 - [Features](Features)
@@ -8,7 +12,7 @@
   - [Xformers](Xformers)
 - [Installation and run on NVidia GPUs](Install-and-Run-on-NVidia-GPUs)
 - [Install and run on AMD GPUs](Install-and-Run-on-AMD-GPUs)
-- [Install and run on Apple Silicon](Installation-on-Apple-Silicon) 
+- [Install and run on Apple Silicon](Installation-on-Apple-Silicon)
 - [Command Line Arguments and Settings](Command-Line-Arguments-and-Settings)
 - [Optimizations](Optimizations)
 - [Changing UI defaults](Change-UI-Defaults)

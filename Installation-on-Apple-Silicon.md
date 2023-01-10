@@ -1,3 +1,10 @@
+### The ***original source*** of this wiki is the developer of stable-diffusion-webui: **AUTOMATIC1111**.
+
+If you need additional assistance or resources, you can always refer to the official documentation on AUTOMATIC1111'a GitHub repository: [https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki)
+
+Vince had made some elaborations on this page.
+
+---
 Mac users: Please provide feedback on if these instructions do or don't work for you, and if anything is unclear or you are otherwise still having problems with your install that are not currently [mentioned here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/discussions/5461).
 
 Important notes

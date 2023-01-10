@@ -6,16 +6,81 @@ Currently most functionality in the web UI works correctly on macOS, with the mo
 
 Most samplers are known to work with the only exception being the PLMS sampler when using the Stable Diffusion 2.0 model. Generated images with GPU acceleration on macOS should usually match or almost match generated images on CPU with the same settings and seed.
 
-Automatic installation
+Requirements
 ------
+### Hardware requirements
 
+To check if your mac has at least a m1 chip, follow these steps:
+
+1. Click on the Apple logo in the top left corner of your screen.
+2. Click on "About This Mac".
+3. In the window that appears, look for the "Processor" section. It should say "Apple M1 Chip" or something similar.
+
+If your mac has at least a m1 chip, you are ready to proceed with the installation of Automatic1111. If not, this tutorial will not work for you.
+
+### Software requirements
+#### Homebrew
+To install Homebrew, you will need to open a terminal window on your mac.
+
+1. Open Spotlight by clicking on the magnifying glass icon in the top right corner of your screen, or by pressing the `Command + Space` keyboard shortcut.
+2. Type `Terminal` and press enter.
+3. This will open the Terminal application.
+
+Once you have the terminal open, you can proceed with the installation of Homebrew by running the following command:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+This command will download and run the Homebrew installation script.
+
+Next, to make sure that Homebrew is in your shell path, you need to run the following command:
+
+```bash
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+To test your Homebrew installation, run the following command in your terminal:
+
+```bash
+brew doctor
+```
+This command will check your system for any potential issues that may affect the functionality of Homebrew. If there are any issues, it will give you suggestions on how to fix them. If the command returns "Your system is ready to brew", that means your Homebrew installation is successful and ready to use.
+
+Installation
+------
 ### New install:
-1. If Homebrew is not installed, follow the instructions at https://brew.sh to install it. Keep the terminal window open and follow the instructions under "Next steps" to add Homebrew to your PATH.
-2. Open a new terminal window and run `brew install cmake protobuf rust python@3.10 git wget`
-3. Clone the web UI repository by running `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui`
-4. Place Stable Diffusion models/checkpoints you want to use into `stable-diffusion-webui/models/Stable-diffusion`. If you don't have any, see [Downloading Stable Diffusion Models](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Installation-on-Apple-Silicon#downloading-stable-diffusion-models) below.
-5. `cd stable-diffusion-webui` and then `./webui.sh` to run the web UI. A Python virtual environment will be created and activated using venv and any remaining missing dependencies will be automatically downloaded and installed.
-6. To relaunch the web UI process later, run `./webui.sh` again. Note that it doesn't auto update the web UI; to update, run `git pull` before running `./webui.sh`.
+1. Download the 2 models first because they are the largest files and will take the longest to download.
+   * Stable Diffusion 1.5 - [Download](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.ckpt)
+   * Stable Diffusion 1.5 Inpainting - [Download](https://huggingface.co/runwayml/stable-diffusion-inpainting/resolve/main/sd-v1-5-inpainting.ckpt)
+2. Open a new terminal window and run:
+    ```bash
+    brew install cmake protobuf rust python@3.10 git wget
+    ```
+3. Go to your home directory, create a new directory called AI and navigate to it:
+   ```bash
+    cd ~
+    mkdir AI
+    cd AI
+    ```
+4. Clone the web UI repository by running 
+    ```bash
+    git clone https://github.com/vince-io-onsite/stable-diffusion-webui
+    ```
+5. Place the models we downloaded in step 1 into `stable-diffusion-webui/models/Stable-diffusion`.
+6. Run the program by entering the command 
+    ```bash
+    ~/AI/stable-diffusion-webui/webui.sh
+    ```
+    A Python virtual environment will be created and activated using venv and any remaining missing dependencies will be automatically downloaded and installed.
+7. Once you see this text in the terminal:
+   ```
+   Running on local URL:  http://127.0.0.1:7860
+
+   To create a public link, set `share=True` in `launch()`.
+   ```
+   That means that you can go to your browser and enter the URL http://127.0.0.1:7860. And you should see the web UI.
+8. It still needs to download a couple of extension data, which happens automatically after generating an image. So you can go ahead and enter a simple prompt like `A red car` and press on `generate`. You can see a blue loading bar under the button appearing. it will get stuck at ~95%, that's when it is downloading the final extension data. Once it is done, you can generate another image and it should be much faster.
 
 ### Existing Install:
 If you have an existing install of web UI that was created with `setup_mac.sh`, delete the `run_webui_mac.sh` file and `repositories` folder from your `stable-diffusion-webui` folder. Then run `git pull` to update web UI and then `./webui.sh` to run it.

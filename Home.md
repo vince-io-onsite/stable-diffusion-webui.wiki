@@ -6,9 +6,7 @@ If you need additional assistance or resources, you can always refer to the offi
 
 **Stable Diffusion web UI** is a browser interface for Stable Diffusion based on Gradio library.
 
-- [**Install and run on Apple Silicon**](Install-on-Apple-Silicon)
-
-
+- [**Install and run on Apple Silicon**](Installation-on-Apple-Silicon)
 - [Features](Features)
   - [Textual Inversion](Textual-Inversion)
   - [Negative prompt](Negative-prompt)
